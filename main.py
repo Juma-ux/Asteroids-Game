@@ -22,6 +22,7 @@ def main():
             pass
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
         # limit the frame to 60 FPS
         dt = clock.tick(60) / 1000
