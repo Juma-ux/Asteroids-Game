@@ -41,10 +41,16 @@ def main():
             object.draw(screen)
         updatable.update(dt)
         for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
             if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game Over!")
                 sys.exit()
+            
         pygame.display.flip()
         # limit the frame to 60 FPS
         dt = clock.tick(60) / 1000
